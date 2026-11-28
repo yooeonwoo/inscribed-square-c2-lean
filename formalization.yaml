@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Toeplitz Inscribed Square Problem for C^2 Jordan Curves (Stromquist 1989) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization proving Stromquist's theorem
+    for the Toeplitz inscribed square problem on C^2 Jordan curves: every C^2 smooth
+    embedding of the circle S^1 into R^2 admits four points forming the vertices of a
+    nondegenerate square. The proof lifts the curve to a 1-periodic C^2 immersion on R,
+    establishes a uniform local chord-length monotonicity bound from the non-vanishing
+    velocity and second-derivative bound, proves a signed Sperner double-counting parity
+    contradiction on iterated barycentric subdivisions of the standard 4-simplex
+    parameterizing ordered 4-tuples on S^1, extracts a crossing-cell limit by compactness
+    of the 4-simplex, excludes degenerate limits using the local chord bound, and verifies
+    the exact theorem statement InscribedSquare.exists_inscribed_square_of_C2 from
+    google-deepmind/formal-conjectures using only the three standard Lean axioms.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.MG", "math.GT", "math.DG"]
+  msc2020: ["51M04", "51M16", "52A10", "55M20", "53A04"]
+
+sources:
+  - title: "Inscribed squares and square-like quadrilaterals in closed curves"
+    authors:
+      - "Walter Stromquist"
+    id: "doi:10.1112/S0025579300013061"
+    type: "paper"
+    location: "https://doi.org/10.1112/S0025579300013061"
+    relationship: "adapts"
+    note: >-
+      Proves that every locally monotone (and in particular every C^2) simple closed curve
+      in the plane contains the four vertices of a square. This formalization proves the
+      C^2 Jordan curve case via an explicit discrete signed Sperner double-counting parity
+      argument on iterated barycentric subdivisions of the standard 4-simplex combined
+      with a C^2 local chord-monotonicity bound and compactness limit.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Über einige Aufgaben der Analysis situs"
+    authors:
+      - "Otto Toeplitz"
+    id: "Toeplitz-1911"
+    type: "paper"
+    location: "https://en.wikipedia.org/wiki/Inscribed_square_problem"
+    relationship: "background"
+    note: >-
+      Original 1911 formulation of the inscribed square (square peg) conjecture asking
+      whether every Jordan curve in R^2 admits an inscribed square.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A survey on the square peg problem"
+    authors:
+      - "Benjamin Matschke"
+    id: "arxiv:2005.09193"
+    type: "paper"
+    location: "https://arxiv.org/abs/2005.09193"
+    relationship: "background"
+    note: >-
+      Modern survey and reference cited in google-deepmind/formal-conjectures for the
+      inscribed square problem and its smooth/C^2 variants.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/InscribedSquare.lean"
+    relationship: "builds-on"
+    note: >-
+      The theorem statement InscribedSquare.exists_inscribed_square_of_C2, the auxiliary
+      structure InscribedSquare.IsRectangle, and the ℝ² notation match
+      google-deepmind/formal-conjectures at commit f606af160664c5a10952e9a957b100a1cd45bbeb
+      verbatim.
+  - id: "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6"
+    relationship: "adapts"
+    note: >-
+      The simplicial-complex, iterated barycentric subdivision, carrier-complex, and mesh
+      foundation (namespace OAI.Tingley) is adapted under Apache-2.0 from OpenAI's
+      openai/math Tingley formalization at commit 3344da59991ed94f9ba711217b29c1d760badfa6.
+
+status:
+  scope: >-
+    Proves InscribedSquare.exists_inscribed_square_of_C2 in full without sorry,
+    native_decide, or custom axioms: every C^2 smooth embedding γ : Circle → ℝ²
+    (with nowhere-vanishing velocity) admits four points γ t₁, γ t₂, γ t₃, γ t₄
+    satisfying InscribedSquare.IsRectangle (γ t₁) (γ t₂) (γ t₃) (γ t₄) 1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon", "claude-fable-5-2", "gpt-6.2-astra"]
+      framework: "Orca multi-agent orchestration (Antigravity, Claude Code, Codex CLI)"
+      tool_setup: >-
+        Multi-model AI-assisted proof decomposition and Lean 4 formalization directed by
+        Eonwoo Yoo: Gemini 4 Neon (C^2 curve local chord geometry and integration),
+        Claude Fable 5.2 (signed Sperner double-counting parity on the 4-simplex), and
+        GPT-6.2 Astra (lexicographic labeling, degeneracy exclusion, and compactness limit).
+      cost:
+        wall_time: "completed on 2026-11-28"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human selected the target theorem, configured the multi-agent architecture,
+        enforced zero-sorry / standard-axiom constraints, audited provenance and Apache-2.0
+        attribution, and directed Palomar packaging and verification.
+  spend_usd: "subscription-based"
+  notes: >-
+    Proof construction and Lean 4 formalization were AI-assisted across three frontier
+    models under human direction and verified mechanically by Lean 4, leanchecker, and
+    Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The compared declaration InscribedSquare.exists_inscribed_square_of_C2 and the
+    structure InscribedSquare.IsRectangle match google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim, using EuclideanSpace ℝ (Fin 2)
+    via the identical scoped notation ℝ². No hypotheses were strengthened or weakened.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Eonwoo Yoo (direction, provenance audit, and packaging)"
+    - "Automated Lean 4 kernel and independent comparator verification"
+  notes: >-
+    Verified mechanically with Lean 4 kernel checks, standard-axiom audit, and Palomar
+    Comparator (Lean, NanoDa, and con-ron). No independent human domain-expert
+    mathematical referee has reviewed the proof file.
+
+alignment:
+  namespace: "InscribedSquare"
+  statements:
+    - source: "Stromquist (1989) C^2 Inscribed Square Theorem / FormalConjectures Wikipedia/InscribedSquare.lean"
+      lean: "InscribedSquare.exists_inscribed_square_of_C2"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact signature from FormalConjectures/Wikipedia/InscribedSquare.lean at commit
+        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
+        [propext, Classical.choice, Quot.sound].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, statement definitions
+  from Google DeepMind's Formal Conjectures repository, and the Apache-2.0 simplicial
+  complex foundation adapted from OpenAI's openai/math repository.
