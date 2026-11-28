@@ -1,5 +1,7 @@
 # Inscribed Square Problem for $C^2$ Jordan Curves — Lean 4 Proof
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24625491.svg)](https://doi.org/10.5281/zenodo.24625491)
+
 A complete, sorry-free Lean 4 / Mathlib formalization of **Stromquist's Theorem (1989)** for the **Toeplitz Inscribed Square Problem (1911)**:
 
 > Every $C^2$ Jordan curve $\gamma : S^1 \hookrightarrow \mathbb{R}^2$ (a $C^2$ embedding of the circle into the plane with nowhere-vanishing velocity) contains four points forming the vertices of a nondegenerate square.
