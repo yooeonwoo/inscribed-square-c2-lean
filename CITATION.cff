@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "Inscribed Square Problem for C² Jordan Curves: Lean 4 Formalization"
+authors:
+  - family-names: Yoo
+    given-names: Eonwoo
+repository-code: "https://github.com/yooeonwoo/inscribed-square-c2-lean"
+version: "1.0.0"
+license: Apache-2.0
+abstract: >-
+  A Lean 4 / Mathlib formalization of the inscribed square theorem for C²
+  Jordan curves. The repository includes the statement, proof, and comparator
+  configuration for InscribedSquare.exists_inscribed_square_of_C2. See the
+  README for upstream sources and AI-assistance credits.
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - inscribed square problem
